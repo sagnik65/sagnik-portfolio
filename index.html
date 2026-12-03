@@ -353,6 +353,118 @@
  .hero-photo-card .tile{display:none!important}
 }
 
+
+/* HERO — cinematic archive poster composition */
+.hero.hero-poster{
+  height:100svh;min-height:760px;max-height:1120px;display:block;position:relative;
+  isolation:isolate;overflow:hidden;padding:0;background:#030304;
+}
+.hero.hero-poster:before,.hero.hero-poster:after{content:none!important;display:none!important}
+.hero-poster-bg{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#080607}
+.hero-poster-bg>img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:50% 29%;filter:grayscale(1) contrast(1.22) brightness(.38);transform:scale(1.08);animation:posterBgIn 1.7s cubic-bezier(.16,.75,.18,1) both}
+.hero-poster-vignette{position:absolute;inset:0;background:linear-gradient(90deg,#030303ef 0%,#03030370 33%,#03030332 58%,#030303ca 100%),linear-gradient(0deg,#030303f5 0%,transparent 48%,#03030386 100%),radial-gradient(ellipse at 47% 35%,transparent 0%,#03030370 78%)}
+.hero-poster-gridline{position:absolute;inset:0;opacity:.11;background-image:linear-gradient(#ffffff35 1px,transparent 1px),linear-gradient(90deg,#ffffff35 1px,transparent 1px);background-size:90px 90px;mask-image:linear-gradient(90deg,transparent,#000 25%,#000 84%,transparent)}
+.hero-poster-top{position:absolute;top:0;left:0;right:0;z-index:12;height:78px;padding:0 clamp(24px,5.5vw,86px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff24;background:linear-gradient(180deg,#050505ab,transparent);font:8px var(--mono);letter-spacing:.16em;color:#d8cbd0}
+.hero-poster-monogram{font:800 22px var(--sans);letter-spacing:-.1em;color:#f7f1ef}.hero-poster-monogram span{color:#db244d}
+.hero-poster-status{display:flex;align-items:center;gap:10px}.hero-poster-status i{width:7px;height:7px;border-radius:50%;background:#f01d4f;box-shadow:0 0 15px #f01d4f;animation:pulse 2s infinite}.hero-poster-status b,.hero-poster-edition b{color:#ed315a;font-weight:400}.hero-poster-edition{color:#9e9298}
+.hero-poster-copy{position:absolute;z-index:6;left:clamp(25px,5.5vw,88px);right:23%;bottom:clamp(80px,12vh,145px);max-width:1100px;pointer-events:none}
+.hero-poster-kicker{color:#e2a4b1;font:8px var(--mono);letter-spacing:.2em;margin:0 0 12px;opacity:0;animation:posterTextIn .7s ease .85s forwards}
+.hero-poster-copy h1{font:800 clamp(100px,17.8vw,290px)/.72 var(--sans);letter-spacing:-.11em;margin:0;white-space:nowrap;text-transform:uppercase}
+.poster-name-first,.poster-name-last{display:block;opacity:0;transform:translateY(48px);filter:blur(12px);animation:posterTextIn 1s cubic-bezier(.16,.75,.18,1) forwards}
+.poster-name-first{color:#f6f1ed;animation-delay:.22s}
+.poster-name-last{color:#eb143f;animation-delay:.38s}
+.poster-name-last>span{color:#f4eee9}
+.hero-poster-copy>p{max-width:430px;color:#ddd3d5;font-size:12px;line-height:1.8;margin:25px 0 20px;opacity:0;animation:posterTextIn .8s ease .75s forwards}
+.hero-poster-copy>p em{font:italic 1.3em var(--serif);color:#fff}
+.hero-poster-actions{display:flex;gap:10px;align-items:center;pointer-events:auto;opacity:0;animation:posterTextIn .8s ease .9s forwards}
+.poster-cta-light,.poster-cta-outline{display:inline-flex;align-items:center;gap:22px;padding:13px 16px;font:8px var(--mono);letter-spacing:.12em;color:#11090b;transition:.25s}
+.poster-cta-light{background:#f5eeeb;border:1px solid #f5eeeb}.poster-cta-outline{color:#f5eeeb;border:1px solid #ffffff65}
+.poster-cta-light b,.poster-cta-outline b{font:16px var(--sans);font-weight:400}.poster-cta-light:hover{background:#ed1b48;border-color:#ed1b48;color:white;transform:translateY(-3px)}.poster-cta-outline:hover{background:#ffffff15;border-color:#fff;transform:translateY(-3px)}
+.hero-id-hanger{position:absolute;z-index:10;top:8.5%;left:49%;width:clamp(220px,23vw,340px);height:540px;perspective:1200px;transform:translateX(-50%) translate3d(var(--card-x,0),var(--card-y,0),0);transform-origin:top center;animation:lanyardSwing 7.5s ease-in-out 1.3s infinite}
+.hero-lanyard{position:absolute;top:-28px;left:50%;width:42px;height:145px;transform:translateX(-50%);background:linear-gradient(90deg,#80051e,#fa173f 47%,#87051d);box-shadow:0 8px 23px #0009;border:1px solid #ff5876aa;display:grid;place-items:start center;overflow:hidden}
+.hero-lanyard:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 23px,#ffffff20 24px 25px)}
+.hero-lanyard span{writing-mode:vertical-rl;font:7px var(--mono);letter-spacing:.12em;color:#ffe4e7;padding-top:10px;z-index:1}
+.hero-id-card{position:absolute;top:98px;left:0;right:0;margin:auto;padding:13px 13px 15px;background:linear-gradient(145deg,#1a1a1d,#070709 75%);border:1px solid #e9dce080;border-radius:7px;box-shadow:0 35px 100px #000e,0 0 38px #e7133c30;transform:rotate(-5deg);transform-origin:top center;overflow:hidden}
+.hero-id-card:before{content:"";position:absolute;inset:5px;border:1px solid #ffffff18;border-radius:4px;pointer-events:none}
+.hero-id-top,.hero-id-bottom{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;color:#baabb0;font:7px var(--mono);letter-spacing:.13em}
+.hero-id-top b,.hero-id-bottom b{color:#ed3a5f;font-weight:400}
+.hero-id-photo{height:260px;position:relative;margin:13px 0 12px;overflow:hidden;background:#1b1216;border:1px solid #ffffff24}
+.hero-id-photo>img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 14%;filter:grayscale(1) contrast(1.12) brightness(.83)}
+.hero-id-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#050505c9);pointer-events:none}
+.hero-id-photo .mosaic{z-index:4}
+.hero-id-photo .replay{bottom:8px;left:9px;transform:none;font-size:6px}
+.hero-id-info{position:relative;z-index:3;display:flex;flex-direction:column;gap:4px;margin:0 2px 14px}
+.hero-id-info strong{font:italic 30px/.95 var(--serif);color:#f5e9ec;font-weight:400}
+.hero-id-info span{font:7px var(--mono);letter-spacing:.14em;color:#bd8392}
+.hero-id-bottom{border-top:1px solid #ffffff20;padding-top:9px}
+.hero-id-shadow{position:absolute;left:12%;right:12%;bottom:-19px;height:40px;background:#000a;filter:blur(20px);z-index:-1}
+.hero-poster-rail{position:absolute;z-index:9;top:14%;right:clamp(22px,5.5vw,84px);width:clamp(175px,17vw,250px);display:flex;flex-direction:column;gap:11px}
+.hero-rail-label{display:flex;justify-content:space-between;align-items:center;font:7px var(--mono);letter-spacing:.16em;color:#aa9ba0;padding:0 2px 5px;border-bottom:1px solid #ffffff38}
+.hero-rail-label span{color:#e72b52}
+.hero-rail-card{height:clamp(118px,16vh,165px);position:relative;overflow:hidden;border:1px solid #ffffff4d;background:#100c0e;box-shadow:0 12px 36px #000a;display:block;transform:translateX(35px);opacity:0;animation:railIn .85s cubic-bezier(.16,.75,.18,1) forwards;transition:border-color .3s,transform .3s}
+.hero-rail-card:nth-of-type(1){animation-delay:.65s}.hero-rail-card:nth-of-type(2){animation-delay:.82s}.hero-rail-card:nth-of-type(3){animation-delay:.99s}
+.hero-rail-card:hover{border-color:#ed254e;transform:translateX(-5px)}
+.hero-rail-robot>img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:grayscale(.8) brightness(.6);transition:transform .5s,filter .5s}
+.hero-rail-robot:hover>img{transform:scale(1.08);filter:grayscale(.2) brightness(.8)}
+.hero-rail-card>span{position:absolute;left:10px;right:10px;bottom:9px;display:flex;flex-direction:column;gap:4px;text-shadow:0 2px 10px #000;color:#f6eef0}
+.hero-rail-card small{font:6px var(--mono);letter-spacing:.14em;color:#e88ca0}
+.hero-rail-card b{font:8px var(--mono);letter-spacing:.1em;font-weight:400}
+.hero-rail-code{padding:12px;background:radial-gradient(ellipse at 75% 20%,#6d001b60,transparent 60%),#0c090b}
+.rail-code-top{display:flex;align-items:center;gap:4px;border-bottom:1px solid #ffffff25;padding-bottom:8px}
+.rail-code-top i{width:5px;height:5px;background:#ed254e;border-radius:50%}.rail-code-top i:nth-child(2){background:#c58a99}.rail-code-top i:nth-child(3){background:#ddd}
+.rail-code-top b{margin-left:auto;color:#bd9ca6;font:6px var(--mono);letter-spacing:.14em;font-weight:400}
+.rail-code-lines{display:flex;flex-direction:column;gap:7px;padding:11px 2px;color:#e6dce0;font:7px var(--mono)}
+.rail-code-lines i{font-style:normal;color:#ed819c}.rail-code-lines em{font-style:normal;color:#afd19b}.rail-cursor{color:#ed254e;animation:blink 1s steps(2) infinite}
+.hero-rail-contact{display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#18070d,#080708)}
+.rail-contact-word{font:800 29px/.75 var(--sans);letter-spacing:-.08em;color:#f3edef;text-align:center}
+.rail-contact-word em{font:italic 1.1em var(--serif);font-weight:400;color:#e31e49}
+.hero-poster-bottom{position:absolute;z-index:12;left:clamp(24px,5.5vw,86px);right:clamp(24px,5.5vw,86px);bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:1px solid #ffffff38;padding-top:12px;color:#a99ca1;font:7px var(--mono);letter-spacing:.14em}
+.hero-poster-bottom>span b{color:#e12c53;font-weight:400}.hero-poster-bottom>a{display:flex;align-items:center;gap:12px;color:#e9dfe2;white-space:nowrap}.hero-poster-bottom>a b{font:16px var(--sans);font-weight:400;color:#ed2b53;animation:scrollNudge 1.8s ease-in-out infinite}.poster-coordinate{color:#806f76}
+@keyframes posterBgIn{from{transform:scale(1.2);filter:grayscale(1) contrast(1.2) brightness(.15);opacity:.55}to{transform:scale(1.08);filter:grayscale(1) contrast(1.22) brightness(.38);opacity:1}}
+@keyframes posterTextIn{to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes railIn{to{opacity:1;transform:translateX(0)}}
+@keyframes lanyardSwing{0%,100%{rotate:0deg}22%{rotate:1.3deg}68%{rotate:-1deg}}
+@media(max-width:1080px){
+ .hero-poster-copy{right:25%;bottom:12%}.hero-poster-copy h1{font-size:17vw}
+ .hero-poster-rail{right:22px;width:170px}.hero-id-hanger{left:55%;width:260px}
+ .hero-id-photo{height:225px}
+}
+@media(max-width:780px){
+ .hero.hero-poster{height:auto;min-height:1040px;max-height:none;padding:0}
+ .hero-poster-top{height:67px;padding:0 19px}.hero-poster-status{font-size:6px;letter-spacing:.09em}.hero-poster-edition{display:none}
+ .hero-poster-copy{left:20px;right:20px;bottom:auto;top:105px}
+ .hero-poster-kicker{font-size:6px;margin-bottom:10px}
+ .hero-poster-copy h1{font-size:clamp(86px,19vw,138px)}
+ .hero-poster-copy>p{font-size:11px;max-width:340px;margin:18px 0 14px}
+ .hero-poster-actions{gap:8px}.poster-cta-light,.poster-cta-outline{padding:11px 12px;font-size:6px;gap:12px}
+ .hero-id-hanger{top:345px;left:44%;width:220px;height:430px}
+ .hero-lanyard{height:85px;width:30px;top:-5px}
+ .hero-id-card{top:65px;padding:10px}
+ .hero-id-photo{height:190px;margin:8px 0}
+ .hero-id-info strong{font-size:24px}
+ .hero-poster-rail{top:405px;right:14px;width:112px;gap:8px}
+ .hero-rail-card{height:112px}
+ .hero-rail-code{padding:8px}.rail-code-lines{font-size:5px;gap:5px}
+ .hero-rail-contact{height:100px}
+ .rail-contact-word{font-size:22px}
+ .hero-poster-bottom{left:19px;right:19px;bottom:13px;font-size:5px;letter-spacing:.07em;flex-wrap:wrap}
+ .hero-poster-bottom>span:first-child{max-width:55%}.poster-coordinate{display:none}
+}
+@media(max-width:430px){
+ .hero.hero-poster{min-height:980px}
+ .hero-poster-copy{top:97px}
+ .hero-poster-copy h1{font-size:19vw}
+ .hero-id-hanger{top:340px;left:41%;width:190px}
+ .hero-id-photo{height:170px}
+ .hero-poster-rail{top:410px;width:96px}
+ .hero-rail-card{height:98px}
+ .hero-poster-bottom{font-size:5px;bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-poster-bg>img,.poster-name-first,.poster-name-last,.hero-poster-kicker,.hero-poster-copy>p,.hero-poster-actions,
+ .hero-rail-card,.hero-id-hanger,.hero-poster-bottom>a b{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+}
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
 </head>
@@ -365,67 +477,65 @@
 </div>
 <header class="site-header"><div class="wrap header-inner"><a class="brand" href="#top">SB<span>.</span></a><nav class="nav-links" id="navLinks"><a href="#about">About</a><a href="#work">Selected work</a><a href="#journey">Journey</a><a href="#skills">Toolkit</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="mailto:sagnik.basu65@gmail.com">Start a conversation ↗</a><button class="menu-btn" id="menuBtn" aria-label="Open navigation">Menu +</button></div></header>
 <main id="top">
-<section class="hero hero-refresh" id="hero" aria-labelledby="heroTitle">
-  <div class="hero-refresh-inner wrap" id="heroVisual">
-    <div class="hero-refresh-topline">
-      <span class="hero-refresh-location"><i></i> AI SOFTWARE ENGINEER <b>·</b> KOLKATA, INDIA</span>
-      <span class="hero-refresh-edition">PERSONAL ARCHIVE <b>—</b> VOL. 01 / 2026</span>
-    </div>
+<section class="hero hero-poster" id="hero" aria-labelledby="heroPosterTitle">
+  <div class="hero-poster-bg" aria-hidden="true">
+    <img src="assets/graduation.webp" alt="">
+    <div class="hero-poster-vignette"></div>
+    <div class="hero-poster-gridline"></div>
+  </div>
 
-    <div class="hero-refresh-copy">
-      <p class="hero-refresh-kicker">SOFTWARE <span>×</span> INTELLIGENCE <span>×</span> DESIGN</p>
-      <h1 class="hero-refresh-title" id="heroTitle">
-        <span class="hero-title-line"><span>Sagnik</span></span>
-        <span class="hero-title-line hero-title-serif"><span>Basu<span class="hero-period">.</span></span></span>
-      </h1>
-      <div class="hero-refresh-rule"><span></span><small>BUILDING WITH INTENT SINCE 2022</small></div>
-      <p class="hero-refresh-intro">I turn ideas into useful digital experiences — bringing together <em>software, intelligent automation</em> and engineering.</p>
-      <div class="hero-refresh-actions">
-        <a class="hero-refresh-primary" href="#work">EXPLORE SELECTED WORK <span>↗</span></a>
-        <a class="hero-refresh-secondary" href="#contact">START A CONVERSATION <span>↗</span></a>
-      </div>
-      <div class="hero-refresh-index">
-        <span><b>01</b> SOFTWARE ENGINEERING</span>
-        <span><b>02</b> AI & AUTOMATION</span>
-        <span><b>03</b> DIGITAL EXPERIENCES</span>
-      </div>
-    </div>
+  <div class="hero-poster-top">
+    <a href="#top" class="hero-poster-monogram" aria-label="Sagnik Basu home">SB<span>.</span></a>
+    <div class="hero-poster-status"><i></i> AI SOFTWARE ENGINEER <b>／</b> KOLKATA, INDIA</div>
+    <div class="hero-poster-edition">PERSONAL ARCHIVE <b>·</b> 2026</div>
+  </div>
 
-    <div class="hero-refresh-collage" aria-label="A collage of Sagnik's graduation and robotics work">
-      <div class="hero-collage-glow"></div>
-      <figure class="hero-photo-card">
+  <div class="hero-poster-copy">
+    <div class="hero-poster-kicker">INDEPENDENT THINKING / PRACTICAL BUILDING</div>
+    <h1 id="heroPosterTitle"><span class="poster-name-first">SAGNIK</span><span class="poster-name-last">BASU<span>.</span></span></h1>
+    <p>I build thoughtful digital experiences across <em>software, intelligent automation</em> and engineering.</p>
+    <div class="hero-poster-actions">
+      <a href="#work" class="poster-cta-light">EXPLORE MY WORK <b>↗</b></a>
+      <a href="#contact" class="poster-cta-outline">LET'S TALK <b>↗</b></a>
+    </div>
+  </div>
+
+  <div class="hero-id-hanger" id="heroVisual">
+    <div class="hero-lanyard"><span>SB · DIGITAL ARCHIVE · 2026</span></div>
+    <div class="hero-id-card">
+      <div class="hero-id-top"><span>PORTFOLIO / ID 001</span><b>SB — 26</b></div>
+      <div class="hero-id-photo">
         <img id="portraitImg" src="assets/graduation.webp" alt="Sagnik Basu at his college farewell celebration">
         <div class="mosaic" id="heroMosaic" aria-hidden="true"></div>
-        <figcaption><span>THE MAKER / 001</span><strong>CLASS OF 2026</strong></figcaption>
-        <button class="hero-replay" id="replayMosaic" type="button" aria-label="Replay portrait collage animation">REPLAY INTRO ↗</button>
-      </figure>
-
-      <figure class="hero-robot-card">
-        <img src="assets/robotic-arm.webp" alt="A robotic arm prototype built by Sagnik">
-        <figcaption><span>HARDWARE / 002</span><strong>ROBOTIC ARM</strong></figcaption>
-      </figure>
-
-      <div class="hero-code-card" aria-hidden="true">
-        <div class="hero-code-top"><span><i></i><i></i><i></i></span><b>THOUGHT → BUILD</b></div>
-        <div class="hero-code-lines">
-          <span><i>const</i> curiosity = <em>true</em>;</span>
-          <span><i>while</i> (ideas) {</span>
-          <span class="indent"><b>design</b>(withIntent);</span>
-          <span class="indent"><b>build</b>(somethingUseful);</span>
-          <span>}</span>
-          <span class="hero-code-cursor">▍</span>
-        </div>
+        <button class="replay" id="replayMosaic" type="button">REPLAY INTRO ↗</button>
       </div>
-
-      <div class="hero-collage-stamp"><span>IDEAS</span><b>INTO</b><span>SYSTEMS</span><i>✳</i></div>
-      <span class="hero-collage-coordinate">22°34' N / 88°22' E</span>
+      <div class="hero-id-info"><strong>Sagnik Basu</strong><span>AI SOFTWARE ENGINEER</span></div>
+      <div class="hero-id-bottom"><span>KOLKATA, INDIA</span><b>2026</b></div>
     </div>
+    <div class="hero-id-shadow"></div>
+  </div>
 
-    <div class="hero-refresh-footer">
-      <span>INDEPENDENT THINKING / PRACTICAL BUILDING</span>
-      <a href="#about"><span>SCROLL TO EXPLORE</span><b>↓</b></a>
-      <span class="hero-footer-index">SB — DIGITAL ARCHIVE / 001</span>
-    </div>
+  <aside class="hero-poster-rail" aria-label="Selected portfolio previews">
+    <div class="hero-rail-label">SELECTED FRAMES <span>01 — 03</span></div>
+    <a class="hero-rail-card hero-rail-robot" href="#work">
+      <img src="assets/robotic-arm.webp" alt="Robotic arm project preview">
+      <span><small>01 / HARDWARE</small><b>ROBOTIC ARM ↗</b></span>
+    </a>
+    <a class="hero-rail-card hero-rail-code" href="#work">
+      <div class="rail-code-top"><i></i><i></i><i></i><b>BUILD LOG</b></div>
+      <div class="rail-code-lines"><span><i>const</i> idea = <em>"useful"</em>;</span><span><i>build</i>(withIntent);</span><span><i>ship</i>(somethingReal);</span><span class="rail-cursor">▍</span></div>
+      <span><small>02 / DEVELOPMENT</small><b>CODE & SYSTEMS ↗</b></span>
+    </a>
+    <a class="hero-rail-card hero-rail-contact" href="#contact">
+      <div class="rail-contact-word">LET'S<br><em>TALK.</em></div>
+      <span><small>03 / OPEN CHANNEL</small><b>START A CONVERSATION ↗</b></span>
+    </a>
+  </aside>
+
+  <div class="hero-poster-bottom">
+    <span>SOFTWARE DEVELOPMENT <b>·</b> AI & AUTOMATION <b>·</b> DIGITAL EXPERIENCES</span>
+    <a href="#about">SCROLL TO EXPLORE <b>↓</b></a>
+    <span class="poster-coordinate">22°34′ N / 88°22′ E</span>
   </div>
 </section>
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>SOFTWARE DEVELOPMENT <b>✳</b></span><span>INTELLIGENT AUTOMATION <b>✳</b></span><span>WEB EXPERIENCES <b>✳</b></span><span>ENGINEERING THINKING <b>✳</b></span><span>SOFTWARE DEVELOPMENT <b>✳</b></span><span>INTELLIGENT AUTOMATION <b>✳</b></span><span>WEB EXPERIENCES <b>✳</b></span><span>ENGINEERING THINKING <b>✳</b></span></div></div>
