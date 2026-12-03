@@ -17,3 +17,6 @@ Open `index.html` in a modern browser.
 
 ## Deployment
 GitHub Actions deploys the repository root to GitHub Pages whenever changes are pushed to `main`.
+
+
+Pages source configured for GitHub Actions; deployment workflow retriggered.
