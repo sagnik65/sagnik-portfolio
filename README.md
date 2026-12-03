@@ -1,7 +1,19 @@
-# Sagnik Basu — Portfolio
+# Sagnik Basu — Cinematic Digital Archive
 
-Personal portfolio website for Sagnik Basu, AI Software Engineer.
+A responsive, single-page personal portfolio for Sagnik Basu, AI Software Engineer.
 
-The deployable site is packaged in `portfolio-source.zip`. GitHub Actions extracts it and publishes the static website to GitHub Pages.
+## Included
+- Cinematic portrait hero with an 81-tile mosaic intro and replay control
+- Pointer-reactive hero composition and floating editorial panels
+- Scroll-triggered section reveals
+- Interactive 3D project-book covers with keyboard support
+- Responsive navigation and reduced-motion support
+- Public résumé download and professional contact links
 
-After the first deployment completes, visit the Pages URL shown in the workflow deployment summary.
+The site is self-contained in `index.html`; the portrait and public résumé are embedded so GitHub Pages can serve it directly from the repository root.
+
+## Local preview
+Open `index.html` in a modern browser.
+
+## Deployment
+GitHub Actions deploys the repository root to GitHub Pages whenever changes are pushed to `main`.
