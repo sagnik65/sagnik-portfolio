@@ -207,6 +207,7 @@ function importData(file){let reader=new FileReader();reader.onload=()=>{try{let
 function quickAdd(){showModal('Create something new','Choose the record you want to add.','noop','<div class="grid" style="grid-template-columns:1fr 1fr;gap:9px">'+[['client','♙','Client'],['project','▦','Project'],['requirement','☷','Requirement'],['change','↗','Change request'],['meeting','▤','Meeting notes']].map(x=>'<button type="button" class="btn" data-action="new-'+x[0]+'" style="justify-content:flex-start;padding:14px">'+x[1]+' &nbsp; '+x[2]+' →</button>').join('')+'</div>','Done');}
 $('#nav').addEventListener('click',e=>{let b=e.target.closest('[data-nav]');if(!b)return;page=b.dataset.nav;activeProject=null;$('#sidebar').classList.remove('open');render();});
 $('#view').addEventListener('click',handleAction);
+$('#modalRoot').addEventListener('click',handleAction);
 $('#app').addEventListener('click',e=>{let b=e.target.closest('[data-action]');if(b&&b.closest('#view')===null)handleAction(e);});
 function handleAction(e){let b=e.target.closest('[data-action]');if(!b)return;let a=b.dataset.action,id=b.dataset.id;
  if(a==='quick-add')quickAdd();if(a==='export')exportData();if(a==='import')$('#importFile').click();if(a==='close-modal')closeModal();if(a==='backdrop'&&e.target.classList.contains('modal-backdrop'))closeModal();
