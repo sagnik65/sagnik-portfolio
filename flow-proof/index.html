@@ -106,20 +106,23 @@ function deleteNode(id){const n=flow.nodes.find(x=>x.id===id);if(!n)return;const
 function addNode(){
  const type=$("newNodeType").value,branch=$("insertBranch").value;
  const node={id:"step"+Math.random().toString(36).slice(2,8),type,label:({email:"Send new email",sms:"Send new SMS",wait:"Add delay",action:"Update contact field",condition:"Add condition"})[type],detail:"Describe what this step should do."};
+ const routeTo=target=>{if(type==="condition"){node.yes=target||"";node.no=target||"";}else node.next=target||null;};
  const cond=flow.nodes.find(n=>n.type==="condition");
  if(cond){
    const slot=branch==="yes"?"yes":"no",first=cond[slot];
-   if(!first){cond[slot]=node.id;node.next=flow.nodes.find(n=>n.type==="end")?.id;flow.nodes.push(node)}
-   else{
+   if(!first){
+     const terminal=flow.nodes.find(n=>n.type==="end")?.id||null;
+     routeTo(terminal);cond[slot]=node.id;flow.nodes.push(node);
+   }else{
      let cursor=flow.nodes.find(n=>n.id===first),guard=0;
      while(cursor&&cursor.type!=="end"&&cursor.next&&guard++<30)cursor=flow.nodes.find(n=>n.id===cursor.next);
-     node.next=cursor?.id||null;
+     routeTo(cursor?.id||null);
      if(cursor){const parent=flow.nodes.find(n=>n.next===cursor.id);if(parent)parent.next=node.id;else cond[slot]=node.id;flow.nodes.splice(flow.nodes.indexOf(cursor),0,node)}
-     else{node.next=null;flow.nodes.push(node)}
+     else flow.nodes.push(node);
    }
  }else{
-   const end=flow.nodes.find(n=>n.type==="end"),parent=end&&flow.nodes.find(n=>n.next===end.id);
-   node.next=end?.id||null;if(parent)parent.next=node.id;flow.nodes.splice(end?flow.nodes.indexOf(end):flow.nodes.length,0,node);
+   const terminal=flow.nodes.find(n=>n.type==="end"),parent=terminal&&flow.nodes.find(n=>n.next===terminal.id);
+   routeTo(terminal?.id||null);if(parent)parent.next=node.id;flow.nodes.splice(terminal?flow.nodes.indexOf(terminal):flow.nodes.length,0,node);
  }
  persist();renderFlow();toast("Step added to "+(branch==="yes"?"YES":"NO")+" path");
 }
