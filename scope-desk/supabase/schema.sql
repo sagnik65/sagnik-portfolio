@@ -158,7 +158,7 @@ create table if not exists public.change_requests (
   updated_at timestamptz not null default now(),
   unique (id, workspace_id),
   foreign key (project_id, workspace_id) references public.projects(id, workspace_id) on delete cascade,
-  foreign key (requirement_id, workspace_id) references public.requirements(id, workspace_id) on delete set null
+  foreign key (requirement_id, workspace_id) references public.requirements(id, workspace_id) on delete restrict
 );
 
 create table if not exists public.approvals (
