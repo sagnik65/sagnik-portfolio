@@ -174,19 +174,6 @@
 .ribbon-photo .replay{z-index:9}
 .mosaic{z-index:5}
 .mosaic .tile{background-repeat:no-repeat;background-size:900% 900%;will-change:transform,opacity,filter}
-/* RIFT TRANSITIONS — the section change is a split-screen seam, not a simple fade. */
-.rift-overlay{position:fixed;inset:0;z-index:55;pointer-events:none;visibility:hidden;opacity:0;overflow:hidden;transition:opacity .22s ease,visibility 0s linear .25s}
-.rift-panel{position:absolute;top:-1px;bottom:-1px;width:54%;background:radial-gradient(ellipse at 50% 50%,#3e0718 0,#12070c 52%,#050505 100%);transition:transform .82s cubic-bezier(.76,0,.18,1) .12s;box-shadow:0 0 70px #7d0b2d55}
-.rift-panel-left{left:0;clip-path:polygon(0 0,100% 0,87% 8%,100% 18%,85% 30%,100% 43%,86% 56%,100% 69%,86% 83%,100% 94%,92% 100%,0 100%)}
-.rift-panel-right{right:0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,14% 94%,0 83%,15% 69%,0 56%,14% 43%,0 30%,15% 18%,0 8%)}
-.rift-crack{position:absolute;left:50%;top:-5%;width:4.5%;height:110%;transform:translateX(-50%);overflow:visible;opacity:0;filter:drop-shadow(0 0 12px #e65c84)}
-.rift-crack path{fill:none;stroke:#f0c1ce;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:1200;stroke-dashoffset:1200}
-.rift-overlay.playing{visibility:visible;opacity:1;transition:opacity .12s ease,visibility 0s}
-.rift-overlay.playing .rift-panel-left{transform:translateX(-106%)}
-.rift-overlay.playing .rift-panel-right{transform:translateX(106%)}
-.rift-overlay.playing .rift-crack{opacity:1;transition:opacity .1s ease .05s}
-.rift-overlay.playing .rift-crack path{animation:riftDraw .78s cubic-bezier(.2,.75,.2,1) forwards}
-@keyframes riftDraw{to{stroke-dashoffset:0}}
 /* BOOK-FLIP PROJECT DETAIL */
 .modal-book{perspective:1800px;transform-style:preserve-3d;position:relative}
 .modal-cover{position:relative;z-index:2;transform-origin:left center;transform:rotateY(0deg);transform-style:preserve-3d;backface-visibility:visible;transition:transform 1.08s cubic-bezier(.68,0,.22,1) .12s;box-shadow:inset -10px 0 22px #0005}
@@ -195,7 +182,7 @@
 .project-modal.book-open .modal-cover{transform:rotateY(-156deg)}
 .modal-details{z-index:1;box-shadow:inset 8px 0 18px #0001}
 @media(max-width:600px){.project-modal.book-open .modal-cover{transform:rotateY(-145deg)}}
-@media(prefers-reduced-motion:reduce){.rift-overlay{display:none!important}.modal-cover{transition:none!important}.project-modal.book-open .modal-cover{transform:none}.mosaic .tile{display:none}}
+@media(prefers-reduced-motion:reduce){.modal-cover{transition:none!important}.project-modal.book-open .modal-cover{transform:none}.mosaic .tile{display:none}}
 
 
 /* ─────────────────────────────────────────────────────────────
@@ -483,51 +470,39 @@
 @media(prefers-reduced-motion:reduce){.hero-poster-bg>img,.hero-poster-bg:after{animation:none!important}}
 
 
-/* PROJECT CAROUSEL — active card isolation / prevent ghosted double exposure */
-.carousel-stage{isolation:isolate}
-.carousel-track{isolation:isolate;transform-style:preserve-3d}
-.carousel-card{-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.carousel-card[data-state="active"]{
-  z-index:9999!important;opacity:1!important;filter:none!important;
-  isolation:isolate;pointer-events:auto;
-}
-.carousel-card[data-state="active"] .project-card-frame{
-  isolation:isolate;background:#09090d!important;
-}
-.carousel-card[data-state="active"] .project-art{
-  isolation:isolate;background-color:#0b090e!important;
-}
-.carousel-card[data-state="active"] .art-grid{z-index:1!important;opacity:.15}
-.carousel-card[data-state="active"] .art-code,
-.carousel-card[data-state="active"] .art-serial{z-index:3!important}
-.carousel-card[data-state="active"] .trace-visual{
-  z-index:5!important;opacity:1!important;
-  background:#090a10!important;
-  border:1px solid #e8a6b67a!important;
-  box-shadow:0 12px 38px #000e,0 0 24px #9b173a24!important;
-  backdrop-filter:none!important;
-}
-.carousel-card[data-state="active"] .trace-visual:before{
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:radial-gradient(ellipse at 52% 40%,#2b111d 0%,#090a10 72%);
-  pointer-events:none;
-}
-.carousel-card[data-state="active"] .trace-map,
-.carousel-card[data-state="active"] .trace-map svg{opacity:1}
-.carousel-card[data-state="side"]{z-index:100!important}
-.carousel-card[data-state="far"]{z-index:10!important}
-.carousel-card[data-state="back"]{z-index:0!important;pointer-events:none!important}
+
+/* PROJECT CAROUSEL — stable six-card coverflow */
+.carousel-stage{perspective:1450px;perspective-origin:50% 48%;overflow:hidden;isolation:isolate;touch-action:pan-y}
+.carousel-track{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;transform:none!important;transform-style:preserve-3d;isolation:isolate;transition:none!important}
+.carousel-card{left:50%!important;top:50%!important;transform-origin:center center;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .68s cubic-bezier(.2,.78,.18,1),opacity .45s ease,filter .45s ease;will-change:transform,opacity}
+.carousel-card[data-state="active"]{z-index:5!important;opacity:1!important;visibility:visible!important;filter:none!important;pointer-events:auto!important}
+.carousel-card[data-state="side"]{z-index:3!important;opacity:.68!important;visibility:visible!important;filter:brightness(.62) saturate(.78)!important;pointer-events:auto!important}
+.carousel-card[data-state="far"]{z-index:0!important;opacity:0!important;visibility:hidden!important;filter:none!important;pointer-events:none!important}
+.carousel-card .project-card-frame{background:#090709;border-color:#ffffff35}
+.carousel-card[data-state="active"] .project-card-frame{background:linear-gradient(155deg,#1c1116,#080709 76%);border-color:#a30f35b8;box-shadow:0 28px 90px #000e,0 0 42px #6d001a30,inset 0 1px #ffffff20}
+.carousel-stage.is-dragging .carousel-card{transition:opacity .15s ease,filter .15s ease}
+.art-orbitdesk{background:radial-gradient(circle at 70% 35%,#8b194050,transparent 45%),linear-gradient(145deg,#160c15,#07080d)}
+.orbit-window{position:absolute;inset:18% 7% 19%;border:1px solid #e5a2b65c;background:#0b0c12;box-shadow:0 12px 35px #000b;padding:8px}
+.orbit-window-top{height:16px;display:flex;gap:4px;align-items:center;border-bottom:1px solid #ffffff23;padding-bottom:6px}
+.orbit-window-top i{height:4px;width:4px;border-radius:50%;background:#e75073}
+.orbit-window-top i:nth-child(2){background:#a56b80}.orbit-window-top i:nth-child(3){background:#d6c2ca}
+.orbit-window-top b{margin-left:auto;font:5px var(--mono);letter-spacing:.12em;color:#c79aa8;font-weight:400}
+.orbit-window-layout{display:flex;height:calc(100% - 17px);gap:8px;padding-top:8px}
+.orbit-rail{width:15%;border-right:1px solid #ffffff22;display:flex;flex-direction:column;gap:11px;padding:4px}
+.orbit-rail i{height:5px;width:80%;background:#643449}.orbit-rail i:nth-child(2){width:55%}.orbit-rail i:nth-child(3){width:68%}
+.orbit-chat{flex:1;display:flex;flex-direction:column;gap:7px;padding:3px 1px}
+.orbit-user{align-self:flex-end;background:#361522;color:#f1dfe5;padding:5px 7px;font:5px var(--mono);letter-spacing:.08em}
+.orbit-agent{font:5px var(--mono);letter-spacing:.1em;color:#d889a0;margin-top:3px}
+.orbit-line{height:4px;width:91%;background:#c5b5bc55}.orbit-line.short{width:58%}
+.orbit-tool{display:flex;justify-content:space-between;border:1px solid #ffffff23;padding:5px 6px;color:#c9bac0;font:5px var(--mono);letter-spacing:.06em}
+.orbit-tool b{color:#9ed2a9;font-weight:400}
+@media(max-width:600px){.carousel-stage{perspective:1100px}.carousel-card[data-state="side"]{opacity:.52!important}}
 
 </style>
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<div class="rift-overlay" id="riftOverlay" aria-hidden="true">
-  <div class="rift-panel rift-panel-left"></div>
-  <div class="rift-panel rift-panel-right"></div>
-  <svg class="rift-crack" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M54 0 L43 82 L58 146 L39 218 L56 292 L42 370 L61 448 L40 524 L57 604 L38 680 L60 754 L44 832 L56 914 L46 1000"/></svg>
-</div>
 <header class="site-header"><div class="wrap header-inner"><a class="brand" href="#top">SB<span>.</span></a><nav class="nav-links" id="navLinks"><a href="#about">About</a><a href="#work">Selected work</a><a href="#journey">Journey</a><a href="#skills">Toolkit</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="mailto:sagnik.basu65@gmail.com">Start a conversation ↗</a><button class="menu-btn" id="menuBtn" aria-label="Open navigation">Menu +</button></div></header>
 <main id="top">
 <section class="hero hero-poster" id="hero" aria-labelledby="heroPosterTitle">
@@ -604,10 +579,11 @@
 <article class="carousel-card" data-project="cms" data-slot="2" style="--slot:2" aria-label="CMS Using JS project"><div class="project-card-frame"><div class="project-art art-cms"><span class="art-code">DATA / 003</span><span class="art-grid"></span><div class="cms-window"><div class="cms-top"><i></i><i></i><i></i><b>CONTENT / DESK</b></div><div class="cms-layout"><div class="cms-nav"><i></i><i></i><i></i><i></i></div><div class="cms-content"><b>CONTENT LIBRARY</b><span class="cms-row"><i></i><i></i></span><span class="cms-row"><i></i><i></i></span><span class="cms-row"><i></i><i></i></span><span class="cms-row"><i></i><i></i></span></div></div></div><span class="art-serial">CREATE / READ / UPDATE / DELETE</span></div><div class="project-card-meta"><span>03 / WEB DEVELOPMENT</span><span>2024</span></div><div class="project-card-title"><h3>CMS Using JS</h3><span class="card-arrow">↗</span></div><p>A practical CRUD application with responsive data handling.</p><div class="project-tags"><span>JAVASCRIPT</span><span>CRUD</span><span>UI</span></div><button class="project-open" type="button" data-open-project="cms">Explore project <b>↗</b></button></div></article>
 <article class="carousel-card" data-project="circuit" data-slot="3" style="--slot:3" aria-label="Circuit Simulator project"><div class="project-card-frame"><div class="project-art art-circuit"><span class="art-code">ELEC / 004</span><span class="art-grid"></span><svg class="circuit-visual" viewBox="0 0 320 210" role="img" aria-label="Circuit diagram preview"><g fill="none" stroke="#e69aac" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 105H78M126 105H178M222 105H289M78 105V55H124M178 105V55H222M124 55H178M222 55V105M178 105V162H222M124 105V162H78M78 162H124M222 162H289"/><path d="M86 94V116M94 94V116M110 94V116" stroke="#f4d9e0" stroke-width="3"/><path d="M178 48V62M170 48H186M170 62H186" stroke="#f4d9e0" stroke-width="3"/><path d="M222 95V115M232 95V115" stroke="#f4d9e0" stroke-width="3"/><circle cx="30" cy="105" r="7" fill="#d71949" stroke="none"/><circle cx="289" cy="105" r="7" fill="#d71949" stroke="none"/><circle cx="289" cy="162" r="5" fill="#d71949" stroke="none"/><path d="M289 105V162" stroke-dasharray="4 5"/></g><g fill="#f1e6e9" font-family="monospace" font-size="9"><text x="28" y="88">V1</text><text x="82" y="83">R1</text><text x="166" y="36">C1</text><text x="219" y="83">R2</text><text x="252" y="187">GND</text></g><g fill="#c54b70" opacity=".9"><circle cx="124" cy="55" r="4"/><circle cx="178" cy="105" r="4"/><circle cx="222" cy="162" r="4"/></g></svg><span class="circuit-sim-readout">TRANSIENT ANALYSIS <b>v(2) ↗</b></span><span class="art-serial">SCHEMATIC / SIMULATION / OUTPUT</span></div><div class="project-card-meta"><span>04 / INTERACTIVE TOOL</span><span>2026</span></div><div class="project-card-title"><h3>Circuit Simulator</h3><span class="card-arrow">↗</span></div><p>Build a circuit, connect components and inspect simulated voltage output.</p><div class="project-tags"><span>JAVASCRIPT</span><span>NGSPICE</span><span>CHART.JS</span></div><button class="project-open" type="button" data-open-project="circuit">Explore project <b>↗</b></button></div></article>
 <article class="carousel-card" data-project="tracelab" data-slot="4" style="--slot:4" aria-label="TraceLab source intelligence workbench"><div class="project-card-frame"><div class="project-art art-tracelab"><span class="art-code">INTEL / 005</span><span class="art-grid"></span><div class="trace-visual"><div class="trace-visual-head"><i></i><i></i><i></i><b>TRACE / MAP</b></div><div class="trace-map"><span class="trace-node n1">APP</span><span class="trace-node n2">API</span><span class="trace-node n3">UI</span><span class="trace-node n4">DB</span><svg viewBox="0 0 240 130" aria-hidden="true"><path d="M48 32L120 25L190 48M48 32L75 98L190 48M75 98L155 104L190 48" fill="none" stroke="#e86a87" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="48" cy="32" r="4" fill="#f4b7c7"/><circle cx="120" cy="25" r="4" fill="#f04464"/><circle cx="190" cy="48" r="4" fill="#f4b7c7"/><circle cx="75" cy="98" r="4" fill="#f04464"/><circle cx="155" cy="104" r="4" fill="#f4b7c7"/></svg></div><div class="trace-readout"><span>STATIC EVIDENCE</span><b>MODULE GRAPH / READY</b></div></div><div class="project-card-meta"><span>05 / DEVELOPER TOOL</span><span>2026</span></div><div class="project-card-title"><h3>TraceLab</h3><span class="card-arrow">↗</span></div><p>A local-first source inspection workbench with evidence-linked module mapping.</p><div class="project-tags"><span>JAVASCRIPT</span><span>STATIC ANALYSIS</span><span>DEVTOOLS</span></div><button class="project-open" type="button" data-open-project="tracelab">Explore project <b>↗</b></button></div></article>
+<article class="carousel-card" data-project="orbitdesk" data-slot="5" style="--slot:5" aria-label="OrbitDesk personal agent workspace"><div class="project-card-frame"><div class="project-art art-orbitdesk"><span class="art-code">AGENT / 006</span><span class="art-grid"></span><div class="orbit-window"><div class="orbit-window-top"><i></i><i></i><i></i><b>ORBIT / WORKSPACE</b></div><div class="orbit-window-layout"><div class="orbit-rail"><i></i><i></i><i></i><i></i></div><div class="orbit-chat"><span class="orbit-user">RUN A RESEARCH BRIEF</span><span class="orbit-agent">SCOUT AGENT · TASK ROUTED</span><span class="orbit-line"></span><span class="orbit-line short"></span><span class="orbit-tool">WEB SEARCH <b>✓</b></span><span class="orbit-tool">SYNTHESIS <b>✓</b></span></div></div></div><span class="art-serial">AGENTS / SKILLS / MEMORY</span></div><div class="project-card-meta"><span>06 / AI AGENT WORKSPACE</span><span>2026</span></div><div class="project-card-title"><h3>OrbitDesk</h3><span class="card-arrow">↗</span></div><p>A personal-agent workspace prototype for task routing, skills and local memory.</p><div class="project-tags"><span>JAVASCRIPT</span><span>AGENT UX</span><span>LOCAL-FIRST</span></div><button class="project-open" type="button" data-open-project="orbitdesk">Explore project <b>↗</b></button></div></article>
 
 </div><div class="carousel-edge edge-left"></div><div class="carousel-edge edge-right"></div><div class="carousel-center-mark">SB <span>／</span> 00<span id="carouselCurrent">01</span></div>
 </div>
-<div class="carousel-controls"><button class="carousel-arrow" id="carouselPrev" type="button" aria-label="Previous project">←</button><div class="carousel-dots" id="carouselDots"><button class="carousel-dot active" type="button" data-index="0" aria-label="Show Robotic Arm" aria-current="true"></button><button class="carousel-dot" type="button" data-index="1" aria-label="Show Expense Tracker"></button><button class="carousel-dot" type="button" data-index="2" aria-label="Show CMS Using JS"></button><button class="carousel-dot" type="button" data-index="3" aria-label="Show Circuit Simulator"></button><button class="carousel-dot" type="button" data-index="4" aria-label="Show TraceLab"></button></div><button class="carousel-arrow" id="carouselNext" type="button" aria-label="Next project">→</button><span class="carousel-counter"><b id="carouselNumber">01</b> / 05</span></div>
+<div class="carousel-controls"><button class="carousel-arrow" id="carouselPrev" type="button" aria-label="Previous project">←</button><div class="carousel-dots" id="carouselDots"><button class="carousel-dot active" type="button" data-index="0" aria-label="Show Robotic Arm" aria-current="true"></button><button class="carousel-dot" type="button" data-index="1" aria-label="Show Expense Tracker"></button><button class="carousel-dot" type="button" data-index="2" aria-label="Show CMS Using JS"></button><button class="carousel-dot" type="button" data-index="3" aria-label="Show Circuit Simulator"></button><button class="carousel-dot" type="button" data-index="4" aria-label="Show TraceLab"></button><button class="carousel-dot" type="button" data-index="5" aria-label="Show OrbitDesk"></button></div><button class="carousel-arrow" id="carouselNext" type="button" aria-label="Next project">→</button><span class="carousel-counter"><b id="carouselNumber">01</b> / 06</span></div>
 <p class="work-hint">Drag to rotate · Trackpad to scroll · Arrow keys to navigate · Select a project to explore</p>
 </div></div></section>
 <section class="section" id="journey"><div class="wrap journey-grid"><div class="journey-intro reveal"><div class="section-kicker">03 / THE JOURNEY</div><h2 class="section-title">Learning by<br><em>making.</em></h2><p class="section-note">A timeline of the roles, training and foundations shaping the way I work.</p></div><div class="timeline">
@@ -622,13 +598,10 @@
 </main>
 <footer class="footer"><div class="wrap footer-inner"><span>© <span id="year"></span> Sagnik Basu · Made with curiosity.</span><div class="footer-links"><a href="mailto:sagnik.basu65@gmail.com">Email</a><a href="https://github.com/sagnik65" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/sagnik-basu-8a6003256" target="_blank" rel="noopener">LinkedIn</a><a href="#top">Back to top ↑</a></div></div></footer>
 <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-book"><div class="modal-cover"><span class="mono">SB ARCHIVE · PROJECT FILE</span><h2 id="modalCoverTitle">Project.</h2><span class="mono">OPEN EDITION / 2026</span></div><div class="modal-details"><button class="modal-close" id="modalClose">Close ×</button><h3 id="modalTitle">Project details</h3><p id="modalDescription"></p><div class="tags" id="modalTags"></div><div class="modal-actions"><a class="modal-link" id="modalLive" href="#" target="_blank" rel="noopener">Open live project ↗</a><a class="modal-link" id="modalSource" href="https://github.com/sagnik65" target="_blank" rel="noopener">Explore GitHub ↗</a></div></div></div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>
 <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
 <script>
 
-// Smooth inertial scrolling: Lenis is synced to GSAP's ticker and ScrollTrigger.
+// Smooth inertial scrolling using Lenis. No section-transition overlay.
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let portfolioLenis = null;
 const progressBar = document.getElementById('progress');
@@ -636,17 +609,11 @@ function updateScrollProgress(){
   const max = document.documentElement.scrollHeight - window.innerHeight;
   if(progressBar) progressBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
 }
-if(!prefersReducedMotion && window.Lenis && window.gsap && window.ScrollTrigger){
-  gsap.registerPlugin(ScrollTrigger);
-  if(window.CustomEase){ gsap.registerPlugin(CustomEase); CustomEase.create('riftEase','0.65, 0, 0.35, 1'); }
-  portfolioLenis = new Lenis({duration:1.2,smoothWheel:true,anchors:true,autoRaf:false});
-  portfolioLenis.on('scroll',()=>{ScrollTrigger.update();updateScrollProgress();});
-  gsap.ticker.add((time)=>portfolioLenis.raf(time*1000));
-  gsap.ticker.lagSmoothing(0);
+if(!prefersReducedMotion && window.Lenis){
+  portfolioLenis = new Lenis({duration:1.2,smoothWheel:true,anchors:true,autoRaf:true});
+  portfolioLenis.on('scroll',updateScrollProgress);
   window.portfolioLenis = portfolioLenis;
-  window.addEventListener('load',()=>ScrollTrigger.refresh(),{once:true});
 }
-
 // Assemble the hero portrait from 9 × 9 image tiles on first load and on replay.
 const heroMosaic = document.getElementById('heroMosaic');
 const portraitImg = document.getElementById('portraitImg');
@@ -686,57 +653,153 @@ document.getElementById('replayMosaic')?.addEventListener('click',()=>{
   setTimeout(()=>{heroMosaic.classList.remove('clear');playHeroMosaic();},260);
 });
 
-// Rift seam transition between the major content sections.
-const riftOverlay=document.getElementById('riftOverlay');
-let lastRiftAt=0;
-function playRift(){
-  if(!riftOverlay || prefersReducedMotion) return;
-  const now=performance.now();
-  if(now-lastRiftAt<1050) return;
-  lastRiftAt=now;
-  riftOverlay.classList.remove('playing');
-  void riftOverlay.offsetWidth;
-  riftOverlay.classList.add('playing');
-  setTimeout(()=>riftOverlay.classList.remove('playing'),880);
-}
-if(window.gsap && window.ScrollTrigger && !prefersReducedMotion){
-  document.querySelectorAll('main > section[id]:not(#hero)').forEach(section=>{
-    ScrollTrigger.create({trigger:section,start:'top 72%',onEnter:playRift,onEnterBack:playRift});
-  });
-}
-
 const heroVisual=document.getElementById('heroVisual');
 if(heroVisual&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){heroVisual.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=heroVisual.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;heroVisual.style.setProperty('--parallax-x',(x*13)+'px');heroVisual.style.setProperty('--parallax-y',(y*9)+'px')});heroVisual.addEventListener('pointerleave',()=>{heroVisual.style.setProperty('--parallax-x','0px');heroVisual.style.setProperty('--parallax-y','0px')})}
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.14});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-const projects={robotic:{title:'Robotic Arm',description:'A six-axis stationary robotic arm controlled through a custom web application. This project bridges physical automation and browser-based interaction, bringing together hardware, motion and a user-facing control layer.',tags:'ROBOTICS · WEB CONTROL · HARDWARE · JAVASCRIPT',url:'https://sagnik65.github.io/robotic-arm-/index.html',repo:'https://github.com/sagnik65/robotic-arm-'},expense:{title:'Expense Tracker',description:'A responsive personal finance web app for recording income and expenses, calculating the current balance and reviewing transaction history through a straightforward interface.',tags:'HTML · CSS · JAVASCRIPT · RESPONSIVE UI',url:'https://sagnik65.github.io/expense-tracker/',repo:'https://github.com/sagnik65/expense-tracker'},cms:{title:'CMS Using JS',description:'A CRUD-focused content management application developed during a web development internship. The work focused on creating, reading, updating and deleting records while keeping the UI responsive.',tags:'JAVASCRIPT · CRUD · DATA PERSISTENCE · UI',url:'https://sagnik65.github.io/CMS-Using-Js/',repo:'https://github.com/sagnik65/CMS-Using-Js'},circuit:{title:'Circuit Simulator',description:'A browser-based circuit-building tool. Users can add electronic components, wire their nodes, generate a SPICE netlist and run a transient simulation, then inspect the voltage waveform in a chart.',tags:'JAVASCRIPT · NGSPICE · CHART.JS · ELECTRONICS',repo:'https://github.com/sagnik65/circuitly'},tracelab:{title:'TraceLab',description:'An original local-first source inspection workbench inspired by evidence-led reverse-engineering workflows. It maps relative module imports, detects functions, events, network and storage references, flags selected patterns for manual review, and links findings back to exact source lines. It reads source text in the browser and does not execute or upload inspected code.',tags:'JAVASCRIPT · STATIC ANALYSIS · SOURCE MAPPING · EVIDENCE',url:'https://sagnik65.github.io/sagnik-portfolio/trace-lab/',repo:'https://github.com/sagnik65/sagnik-portfolio/tree/main/trace-lab'}};
-const modal=document.getElementById('projectModal');function openProject(key){const p=projects[key];if(!p)return;document.getElementById('modalCoverTitle').textContent=p.title;document.getElementById('modalTitle').textContent=p.title;document.getElementById('modalDescription').textContent=p.description;document.getElementById('modalTags').textContent=p.tags;const live=document.getElementById('modalLive');live.href=p.url||p.repo;live.textContent=p.url?'Open live project ↗':'View project repository ↗';const source=document.getElementById('modalSource');source.href=p.repo||'https://github.com/sagnik65';source.textContent='View source on GitHub ↗';modal.classList.add('show');requestAnimationFrame(()=>modal.classList.add('book-open'));document.body.style.overflow='hidden';stopCarouselAuto();document.getElementById('modalClose').focus()}function closeProject(){modal.classList.remove('book-open');modal.classList.remove('show');document.body.style.overflow='';resumeCarousel()}// Curved 3D project carousel: drag, trackpad wheel, keyboard, autoplay, momentum and project lightbox.
-const carouselStage=document.getElementById('carouselStage'),carouselTrack=document.getElementById('carouselTrack');
-const carouselSeeds=[...document.querySelectorAll('.carousel-card')];
-carouselSeeds.forEach((seed,i)=>{
-  const clone=seed.cloneNode(true);clone.dataset.slot=String(i+5);clone.style.setProperty('--slot',String(i+5));clone.setAttribute('aria-hidden','true');
-  clone.querySelectorAll('[id]').forEach((node,j)=>{const oldId=node.id,newId=oldId+'-loop-'+i+'-'+j;node.id=newId;clone.querySelectorAll('[fill],[stroke]').forEach(el=>{['fill','stroke'].forEach(attr=>{const value=el.getAttribute(attr);if(value&&value.includes('url(#'+oldId+')'))el.setAttribute(attr,value.replaceAll('url(#'+oldId+')','url(#'+newId+')'))})})});
-  document.getElementById('carouselTrack').appendChild(clone);
+const projects={
+robotic:{title:'Robotic Arm',description:'A six-axis stationary robotic arm controlled through a custom web application. This project bridges physical automation and browser-based interaction, bringing together hardware, motion and a user-facing control layer.',tags:'ROBOTICS · WEB CONTROL · HARDWARE · JAVASCRIPT',url:'https://sagnik65.github.io/robotic-arm-/index.html',repo:'https://github.com/sagnik65/robotic-arm-'},
+expense:{title:'Expense Tracker',description:'A responsive personal finance web app for recording income and expenses, calculating the current balance and reviewing transaction history through a straightforward interface.',tags:'HTML · CSS · JAVASCRIPT · RESPONSIVE UI',url:'https://sagnik65.github.io/expense-tracker/',repo:'https://github.com/sagnik65/expense-tracker'},
+cms:{title:'CMS Using JS',description:'A CRUD-focused content management application developed during a web development internship. The work focused on creating, reading, updating and deleting records while keeping the UI responsive.',tags:'JAVASCRIPT · CRUD · DATA PERSISTENCE · UI',url:'https://sagnik65.github.io/CMS-Using-Js/',repo:'https://github.com/sagnik65/CMS-Using-Js'},
+circuit:{title:'Circuit Simulator',description:'A browser-based circuit-building tool. Users can add electronic components, wire their nodes, generate a SPICE netlist and run a transient simulation, then inspect the voltage waveform in a chart.',tags:'JAVASCRIPT · NGSPICE · CHART.JS · ELECTRONICS',repo:'https://github.com/sagnik65/circuitly'},
+tracelab:{title:'TraceLab',description:'An original local-first source inspection workbench inspired by evidence-led reverse-engineering workflows. It maps relative module imports, detects functions, events, network and storage references, flags selected patterns for manual review, and links findings back to exact source lines. It reads source text in the browser and does not execute or upload inspected code.',tags:'JAVASCRIPT · STATIC ANALYSIS · SOURCE MAPPING · EVIDENCE',url:'https://sagnik65.github.io/sagnik-portfolio/trace-lab/',repo:'https://github.com/sagnik65/sagnik-portfolio/tree/main/trace-lab'},
+orbitdesk:{title:'OrbitDesk',description:'An original personal-agent workspace prototype inspired by the self-hosted gateway and tool-orchestration approach of OpenClaw. The interactive prototype demonstrates agent routing, task plans, a local memory vault and channel/skill configuration. Task runs are simulated in this deployed front-end demo; no external channel or model is connected.',tags:'JAVASCRIPT · AGENT WORKFLOWS · LOCAL STORAGE · UI',url:'https://sagnik65.github.io/sagnik-portfolio/orbit-desk/',repo:'https://github.com/sagnik65/sagnik-portfolio/tree/main/orbit-desk'}
+};
+const modal=document.getElementById('projectModal');
+function openProject(key){
+  const p=projects[key];if(!p)return;
+  document.getElementById('modalCoverTitle').textContent=p.title;
+  document.getElementById('modalTitle').textContent=p.title;
+  document.getElementById('modalDescription').textContent=p.description;
+  document.getElementById('modalTags').textContent=p.tags;
+  const live=document.getElementById('modalLive');
+  live.href=p.url||p.repo;
+  live.textContent=p.url?'Open live project ↗':'View project repository ↗';
+  const source=document.getElementById('modalSource');
+  source.href=p.repo||'https://github.com/sagnik65';
+  source.textContent='View source on GitHub ↗';
+  modal.classList.add('show');
+  requestAnimationFrame(()=>modal.classList.add('book-open'));
+  document.body.style.overflow='hidden';
+  document.getElementById('modalClose').focus();
+}
+function closeProject(){
+  modal.classList.remove('book-open');
+  modal.classList.remove('show');
+  document.body.style.overflow='';
+}
+
+// Reliable coverflow: five/six original cards, no cloned ring and no auto-advance.
+const carouselStage=document.getElementById('carouselStage');
+const carouselTrack=document.getElementById('carouselTrack');
+const carouselCards=[...carouselTrack.querySelectorAll(':scope > .carousel-card')];
+const carouselDots=[...document.querySelectorAll('.carousel-dot')];
+const carouselTotal=carouselCards.length;
+let carouselIndex=0,dragState=null,suppressCardClick=false,lastWheelAt=0;
+function normalizeCarouselIndex(value){return (value%carouselTotal+carouselTotal)%carouselTotal}
+function shortestCardOffset(index){
+  let delta=index-carouselIndex;
+  if(delta>carouselTotal/2)delta-=carouselTotal;
+  if(delta<-carouselTotal/2)delta+=carouselTotal;
+  return delta;
+}
+function renderCarousel(dragX){
+  if(!carouselTotal)return;
+  const stageWidth=carouselStage.clientWidth||window.innerWidth;
+  const cardWidth=carouselCards[0].offsetWidth||310;
+  const step=Math.min(cardWidth*1.24,stageWidth*.43);
+  carouselCards.forEach((card,index)=>{
+    const delta=shortestCardOffset(index);
+    const distance=Math.abs(delta);
+    const isActive=distance===0;
+    const isSide=distance===1;
+    const x=delta*step+(dragX||0);
+    const z=isActive?65:-55;
+    const tilt=isActive?0:(delta>0?-15:15);
+    const scale=isActive?1:.84;
+    card.dataset.state=isActive?'active':isSide?'side':'far';
+    card.style.zIndex=isActive?'5':isSide?'3':'0';
+    card.style.opacity=isActive?'1':isSide?'.68':'0';
+    card.style.pointerEvents=distance<=1?'auto':'none';
+    card.style.visibility=distance<=1?'visible':'hidden';
+    card.style.transform='translate(-50%,-50%) translate3d('+x+'px,0,'+z+'px) rotateY('+tilt+'deg) scale('+scale+')';
+    card.setAttribute('aria-hidden',distance>1?'true':'false');
+  });
+  carouselDots.forEach((dot,index)=>{
+    const active=index===carouselIndex;
+    dot.classList.toggle('active',active);
+    if(active)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');
+  });
+  const current=String(carouselIndex+1).padStart(2,'0');
+  document.getElementById('carouselCurrent').textContent=current;
+  document.getElementById('carouselNumber').textContent=current;
+}
+function setCarouselIndex(next){carouselIndex=normalizeCarouselIndex(next);renderCarousel(0)}
+function navigateToSlot(index){setCarouselIndex(index)}
+document.getElementById('carouselNext').addEventListener('click',()=>setCarouselIndex(carouselIndex+1));
+document.getElementById('carouselPrev').addEventListener('click',()=>setCarouselIndex(carouselIndex-1));
+carouselDots.forEach(dot=>dot.addEventListener('click',()=>navigateToSlot(Number(dot.dataset.index))));
+carouselCards.forEach((card,index)=>card.addEventListener('click',event=>{
+  if(suppressCardClick){suppressCardClick=false;return}
+  const isActive=index===carouselIndex;
+  const open=event.target.closest('[data-open-project]');
+  if(open){
+    event.stopPropagation();
+    if(!isActive){setCarouselIndex(index);return}
+    openProject(open.dataset.openProject);
+    return;
+  }
+  if(!isActive)setCarouselIndex(index);
+}));
+carouselStage.addEventListener('keydown',event=>{
+  if(event.key==='ArrowRight'){event.preventDefault();setCarouselIndex(carouselIndex+1)}
+  else if(event.key==='ArrowLeft'){event.preventDefault();setCarouselIndex(carouselIndex-1)}
+  else if(event.key==='Enter'||event.key===' '){
+    const key=carouselCards[carouselIndex]?.dataset.project;
+    if(key){event.preventDefault();openProject(key)}
+  }
 });
-const carouselCards=[...document.querySelectorAll('.carousel-card')],carouselDots=[...document.querySelectorAll('.carousel-dot')],carouselTotal=carouselCards.length,carouselStep=360/carouselTotal;
-let carouselIndex=0,carouselTimer=null,carouselPaused=false,dragState=null,lastWheel=0,suppressCardClick=false;
-const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const normalizeSlot=n=>(n%carouselTotal+carouselTotal)%carouselTotal;
-function renderCarousel(){carouselTrack.style.setProperty('--rotation',(-carouselIndex*carouselStep)+'deg');const activeProject=carouselIndex%carouselSeeds.length;carouselCards.forEach((card,i)=>{const raw=Math.abs(i-carouselIndex),distance=Math.min(raw,carouselTotal-raw);card.dataset.state=distance===0?'active':distance===1?'side':distance===2?'far':'back';card.style.zIndex=String(100-distance*15);card.setAttribute('aria-hidden',distance>=3?'true':'false')});carouselDots.forEach((dot,i)=>{const active=i===activeProject;dot.classList.toggle('active',active);if(active)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current')});document.getElementById('carouselCurrent').textContent=String(activeProject+1).padStart(2,'0');document.getElementById('carouselNumber').textContent=String(activeProject+1).padStart(2,'0')}
-function stopCarouselAuto(){if(carouselTimer){clearInterval(carouselTimer);carouselTimer=null}}
-function startCarouselAuto(){stopCarouselAuto();if(reducedMotion||carouselPaused||modal.classList.contains('show'))return;carouselTimer=setInterval(()=>setCarouselIndex(carouselIndex+1),4700)}
-function setCarouselIndex(next){carouselIndex=normalizeSlot(next);renderCarousel();startCarouselAuto()}
-function navigateToSlot(target){let delta=((target-carouselIndex+carouselTotal/2)%carouselTotal)-carouselTotal/2;setCarouselIndex(carouselIndex+delta)}
-function pauseCarousel(){carouselPaused=true;stopCarouselAuto()}function resumeCarousel(){carouselPaused=false;startCarouselAuto()}
-document.getElementById('carouselNext').addEventListener('click',()=>setCarouselIndex(carouselIndex+1));document.getElementById('carouselPrev').addEventListener('click',()=>setCarouselIndex(carouselIndex-1));carouselDots.forEach(dot=>dot.addEventListener('click',()=>navigateToSlot(Number(dot.dataset.index))));
-carouselCards.forEach((card,i)=>card.addEventListener('click',e=>{if(suppressCardClick){suppressCardClick=false;return}const open=e.target.closest('[data-open-project]');if(open){e.stopPropagation();pauseCarousel();openProject(open.dataset.openProject);return}navigateToSlot(i)}));
-carouselStage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();setCarouselIndex(carouselIndex+1)}else if(e.key==='ArrowLeft'){e.preventDefault();setCarouselIndex(carouselIndex-1)}else if(e.key==='Enter'||e.key===' '){const p=carouselCards[carouselIndex]?.dataset.project;if(p){e.preventDefault();pauseCarousel();openProject(p)}}});
-carouselStage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;if(e.pointerType==='mouse'&&e.button!==0)return;dragState={x:e.clientX,lastX:e.clientX,lastTime:performance.now(),velocity:0,moved:false};carouselStage.classList.add('is-dragging');carouselStage.setPointerCapture?.(e.pointerId);pauseCarousel()});
-carouselStage.addEventListener('pointermove',e=>{if(!dragState)return;const dx=e.clientX-dragState.x,dy=e.clientY-dragState.y,now=performance.now();if(Math.abs(dx)>7&&Math.abs(dx)>Math.abs(dy)*1.1)dragState.moved=true;const dt=Math.max(1,now-dragState.lastTime);dragState.velocity=(e.clientX-dragState.lastX)/dt;dragState.lastX=e.clientX;dragState.lastTime=now;if(dragState.moved){carouselTrack.style.transition='none';carouselTrack.style.setProperty('--rotation',(-carouselIndex*carouselStep+dx*.18)+'deg')}});
-function finishCarouselDrag(e){if(!dragState)return;const dx=e.clientX-dragState.x,velocity=dragState.velocity,moved=dragState.moved;carouselStage.classList.remove('is-dragging');dragState=null;carouselTrack.style.transition='';if(moved){suppressCardClick=true;const steps=Math.max(1,Math.min(2,Math.round(Math.abs(dx)/125+Math.abs(velocity)*7)));setCarouselIndex(carouselIndex+(dx<0?steps:-steps));setTimeout(()=>suppressCardClick=false,220)}else resumeCarousel()}
-carouselStage.addEventListener('pointerup',finishCarouselDrag);carouselStage.addEventListener('pointercancel',finishCarouselDrag);
-carouselStage.addEventListener('wheel',e=>{const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY)*.65||e.shiftKey;if(!horizontal)return;const now=performance.now();if(now-lastWheel<430)return;e.preventDefault();lastWheel=now;pauseCarousel();setCarouselIndex(carouselIndex+(e.deltaX>0||e.deltaY>0?1:-1))},{passive:false});
-carouselStage.addEventListener('mouseenter',pauseCarousel);carouselStage.addEventListener('mouseleave',()=>{if(!dragState)resumeCarousel()});carouselStage.addEventListener('focusin',pauseCarousel);carouselStage.addEventListener('focusout',e=>{if(!carouselStage.contains(e.relatedTarget))resumeCarousel()});
-renderCarousel();startCarouselAuto();document.getElementById('modalClose').addEventListener('click',closeProject);modal.addEventListener('click',e=>{if(e.target===modal)closeProject()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProject()});
+carouselStage.addEventListener('pointerdown',event=>{
+  if(event.target.closest('button'))return;
+  if(event.pointerType==='mouse'&&event.button!==0)return;
+  dragState={x:event.clientX,moved:false};
+  carouselStage.classList.add('is-dragging');
+  if(carouselStage.setPointerCapture)carouselStage.setPointerCapture(event.pointerId);
+});
+carouselStage.addEventListener('pointermove',event=>{
+  if(!dragState)return;
+  const dx=event.clientX-dragState.x;
+  if(Math.abs(dx)>8)dragState.moved=true;
+  if(dragState.moved)renderCarousel(dx);
+});
+function finishCarouselDrag(event){
+  if(!dragState)return;
+  const dx=event.clientX-dragState.x;
+  const moved=dragState.moved;
+  dragState=null;
+  carouselStage.classList.remove('is-dragging');
+  if(moved){
+    suppressCardClick=true;
+    const steps=Math.max(1,Math.min(2,Math.round(Math.abs(dx)/150)));
+    setCarouselIndex(carouselIndex+(dx<0?steps:-steps));
+    setTimeout(()=>{suppressCardClick=false},180);
+  }else renderCarousel(0);
+}
+carouselStage.addEventListener('pointerup',finishCarouselDrag);
+carouselStage.addEventListener('pointercancel',finishCarouselDrag);
+carouselStage.addEventListener('wheel',event=>{
+  const horizontal=Math.abs(event.deltaX)>Math.abs(event.deltaY)*.7||event.shiftKey;
+  if(!horizontal)return;
+  const now=performance.now();
+  if(now-lastWheelAt<420)return;
+  event.preventDefault();
+  lastWheelAt=now;
+  setCarouselIndex(carouselIndex+(event.deltaX>0||event.deltaY>0?1:-1));
+},{passive:false});
+window.addEventListener('resize',()=>renderCarousel(0));
+renderCarousel(0);
+document.getElementById('modalClose').addEventListener('click',closeProject);
+modal.addEventListener('click',event=>{if(event.target===modal)closeProject()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeProject()});
 const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('navLinks');menuBtn.addEventListener('click',()=>{nav.classList.toggle('mobile-open');menuBtn.textContent=nav.classList.contains('mobile-open')?'Close ×':'Menu +'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('mobile-open');menuBtn.textContent='Menu +'}));
 window.addEventListener('scroll',updateScrollProgress,{passive:true});updateScrollProgress();document.getElementById('year').textContent=new Date().getFullYear();
 </script>
