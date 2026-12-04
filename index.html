@@ -482,6 +482,42 @@
 @media(max-width:430px){.hero-poster-copy h1{font-size:clamp(70px,15.5vw,88px)!important}.hero-id-info strong{font-size:21px!important;letter-spacing:-.055em}}
 @media(prefers-reduced-motion:reduce){.hero-poster-bg>img,.hero-poster-bg:after{animation:none!important}}
 
+
+/* PROJECT CAROUSEL — active card isolation / prevent ghosted double exposure */
+.carousel-stage{isolation:isolate}
+.carousel-track{isolation:isolate;transform-style:preserve-3d}
+.carousel-card{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.carousel-card[data-state="active"]{
+  z-index:9999!important;opacity:1!important;filter:none!important;
+  isolation:isolate;pointer-events:auto;
+}
+.carousel-card[data-state="active"] .project-card-frame{
+  isolation:isolate;background:#09090d!important;
+}
+.carousel-card[data-state="active"] .project-art{
+  isolation:isolate;background-color:#0b090e!important;
+}
+.carousel-card[data-state="active"] .art-grid{z-index:1!important;opacity:.15}
+.carousel-card[data-state="active"] .art-code,
+.carousel-card[data-state="active"] .art-serial{z-index:3!important}
+.carousel-card[data-state="active"] .trace-visual{
+  z-index:5!important;opacity:1!important;
+  background:#090a10!important;
+  border:1px solid #e8a6b67a!important;
+  box-shadow:0 12px 38px #000e,0 0 24px #9b173a24!important;
+  backdrop-filter:none!important;
+}
+.carousel-card[data-state="active"] .trace-visual:before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(ellipse at 52% 40%,#2b111d 0%,#090a10 72%);
+  pointer-events:none;
+}
+.carousel-card[data-state="active"] .trace-map,
+.carousel-card[data-state="active"] .trace-map svg{opacity:1}
+.carousel-card[data-state="side"]{z-index:100!important}
+.carousel-card[data-state="far"]{z-index:10!important}
+.carousel-card[data-state="back"]{z-index:0!important;pointer-events:none!important}
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
 </head>
