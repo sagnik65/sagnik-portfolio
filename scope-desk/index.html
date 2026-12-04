@@ -209,7 +209,7 @@ $('#nav').addEventListener('click',e=>{let b=e.target.closest('[data-nav]');if(!
 $('#view').addEventListener('click',handleAction);
 $('#modalRoot').addEventListener('click',handleAction);
 $('#app').addEventListener('click',e=>{let b=e.target.closest('[data-action]');if(b&&b.closest('#view')===null)handleAction(e);});
-function handleAction(e){let b=e.target.closest('[data-action]');if(!b)return;let a=b.dataset.action,id=b.dataset.id;
+function handleAction(e){let b=e.target.closest('[data-action],[data-nav]');if(!b)return;if(b.dataset.nav){page=b.dataset.nav;activeProject=null;render();return;}let a=b.dataset.action,id=b.dataset.id;
  if(a==='quick-add')quickAdd();if(a==='export')exportData();if(a==='import')$('#importFile').click();if(a==='close-modal')closeModal();if(a==='backdrop'&&e.target.classList.contains('modal-backdrop'))closeModal();
  if(a==='new-client')newClient();if(a==='new-project')newProject();if(a==='new-requirement')newRequirement();if(a==='new-change')newChange();if(a==='new-meeting')newMeeting();
  if(a==='edit-requirement'){let r=db.requirements.find(x=>x.id===id);if(r){newRequirement(r.projectId,r.id);let f=$('[data-form="requirement"]');f.dataset.reqId=r.id;$('#reqTitle').value=r.title;$('#reqDescription').value=r.description;$('#reqCategory').value=r.category;$('#reqPriority').value=r.priority;$('#reqStatus').value=r.status;}}
