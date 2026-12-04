@@ -156,6 +156,7 @@ create table if not exists public.change_requests (
   review_comment text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
+  unique (id, workspace_id),
   foreign key (project_id, workspace_id) references public.projects(id, workspace_id) on delete cascade,
   foreign key (requirement_id, workspace_id) references public.requirements(id, workspace_id) on delete set null
 );
@@ -168,7 +169,7 @@ create table if not exists public.approvals (
   comment text,
   reviewed_by uuid not null default auth.uid() references auth.users(id),
   created_at timestamptz not null default now(),
-  foreign key (change_request_id) references public.change_requests(id) on delete cascade
+  foreign key (change_request_id, workspace_id) references public.change_requests(id, workspace_id) on delete cascade
 );
 
 create table if not exists public.meeting_notes (
