@@ -17,15 +17,15 @@
 <div class="side-note"><b>PRIVATE BY DEFAULT</b>Workflows and test history stay in this browser. No CRM account is connected and no messages are sent.</div></aside>
 <main class="main"><div class="crumb">WORKSPACE <b>/</b> AUTOMATION QA <b>/</b> FLOWPROOF</div>
 <section class="hero"><div><div class="eyebrow">01 / BEFORE YOU PRESS PUBLISH</div><h1>Break the workflow<br><em>before it breaks live.</em></h1><p>Map the branches, simulate different contact journeys and catch disconnected steps before your automation reaches real customers.</p></div><div class="hero-actions"><button class="btn" id="exportBtn">↓ Export test report</button><button class="btn primary" id="runTestsTop">Run test suite ↗</button></div></section>
-<section class="stats"><div class="stat"><label>Workflow steps</label><strong id="statSteps">08</strong><small>Nodes in this workflow</small></div><div class="stat"><label>Connections</label><strong id="statEdges">08</strong><small>Resolved transitions</small></div><div class="stat"><label>Scenarios</label><strong id="statScenarios">02</strong><small>Built-in test paths</small></div><div class="stat"><label>Issues found</label><strong id="statIssues">00</strong><small>Validation warnings</small></div></section>
+<section class="stats"><div class="stat"><label>Workflow steps</label><strong id="statSteps">08</strong><small>Nodes in this workflow</small></div><div class="stat"><label>Connections</label><strong id="statEdges">08</strong><small>Resolved transitions</small></div><div class="stat"><label>Scenarios</label><strong id="statScenarios">03</strong><small>Built-in test paths</small></div><div class="stat"><label>Issues found</label><strong id="statIssues">00</strong><small>Validation warnings</small></div></section>
 <div class="toolbar"><div class="tabs"><button class="tab active" data-pane="builder">BUILDER</button><button class="tab" data-pane="simulator">SIMULATOR</button><button class="tab" data-pane="tests">TEST REPORT</button></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="resetBtn">Reset sample</button><button class="btn primary" id="addNodeBtn">＋ Add step</button></div></div>
 <section class="pane active" id="pane-builder"><div class="builder-layout"><div class="panel"><div class="panel-head"><strong id="flowName">Lead response & nurture</strong><small>VISUAL FLOW / STATIC LOGIC</small></div><div class="flow-canvas"><div class="canvas-top"><span>ENTRY → DECISION → OUTCOME</span><span id="nodeCount">08 NODES</span></div><div class="canvas-list" id="flowNodes"></div></div></div>
 <aside class="panel inspector"><div class="panel-head"><strong>Flow inspector</strong><small id="inspectorState">READY</small></div><div class="inspector-body"><div class="field"><label>Workflow name</label><input id="workflowName" maxlength="70" value="Lead response & nurture"></div><div class="rule"></div><div class="field"><label>Insert next step</label><select id="newNodeType"><option value="email">Send email</option><option value="sms">Send SMS</option><option value="wait">Wait / delay</option><option value="action">Update contact / pipeline</option><option value="condition">Condition</option></select></div><div class="field"><label>Branch to insert into</label><select id="insertBranch"><option value="no">No / fallback path</option><option value="yes">Yes / success path</option></select></div><button class="btn primary" id="addNodeSide">Add step to flow</button><div class="rule"></div><div class="kicker" style="font:7px var(--mono);color:#8c9aa5">LIVE VALIDATION</div><div class="checklist" id="validationList"></div><div class="field"><label>Workspace storage</label><div class="muted" style="font-size:8px;line-height:1.6">This workflow is saved in this browser only. Export the JSON to move it to another device.</div></div></div></aside></div></section>
-<section class="pane" id="pane-simulator"><div class="sim-layout"><div class="panel"><div class="panel-head"><strong>Contact scenario</strong><small>CHOOSE A JOURNEY</small></div><div class="scenario-list"><button class="scenario active" data-scenario="replied"><strong>01 / Lead replies</strong><small>Contact replies after the welcome message and is routed to HOT.</small></button><button class="scenario" data-scenario="silent"><strong>02 / No reply</strong><small>Contact receives the SMS follow-up and enters long-term nurture.</small></button><button class="scenario" data-scenario="booked"><strong>03 / Appointment booked</strong><small>Contact books during the follow-up window.</small></button><button class="btn primary" id="simulateBtn">Run simulation ↗</button></div></div><div class="panel"><div class="panel-head"><strong>Execution trace</strong><small id="simMeta">WAITING FOR SIMULATION</small></div><div class="sim-result" id="simResult"><div class="empty">Choose a scenario and run the simulation to see each executed step, branch decision and final outcome.</div></div></div></div></section>
+<section class="pane" id="pane-simulator"><div class="sim-layout"><div class="panel"><div class="panel-head"><strong>Contact scenario</strong><small>CHOOSE A JOURNEY</small></div><div class="scenario-list"><button class="scenario active" data-scenario="replied"><strong>01 / Lead replies</strong><small>Contact replies after the welcome message and is routed to HOT.</small></button><button class="scenario" data-scenario="silent"><strong>02 / No reply</strong><small>Contact receives the SMS follow-up and enters long-term nurture.</small></button><button class="scenario" data-scenario="booked"><strong>03 / Appointment confirmed</strong><small>For this scenario, load the Appointment reminder template first.</small></button><button class="btn primary" id="simulateBtn">Run simulation ↗</button></div></div><div class="panel"><div class="panel-head"><strong>Execution trace</strong><small id="simMeta">WAITING FOR SIMULATION</small></div><div class="sim-result" id="simResult"><div class="empty">Choose a scenario and run the simulation to see each executed step, branch decision and final outcome.</div></div></div></div></section>
 <section class="pane" id="pane-tests"><div class="panel"><div class="panel-head"><strong>Workflow integrity checks</strong><small id="testMeta">NOT RUN</small></div><div class="panel-body"><div id="testSummary" class="warning">Run the test suite to validate the structure and simulate both reply and no-reply journeys.</div><div class="test-grid" id="testResults"></div></div></div></section>
 <footer class="footer"><span>FLOWPROOF / AUTOMATION QA / BUILD 0.1.0</span><span>MAP · SIMULATE · VERIFY</span></footer>
 </main></div>
-<div class="modal" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editTitle"><div class="dialog"><h3 id="editTitle">Edit workflow step</h3><div class="field"><label>Step name</label><input id="editLabel" maxlength="90"></div><div class="field" style="margin-top:10px"><label>Step details</label><textarea id="editDetail" maxlength="260"></textarea></div><div class="dialog-actions"><button class="btn" id="cancelEdit">Cancel</button><button class="btn primary" id="saveEdit">Save step</button></div></div></div>
+<div class="modal" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editTitle"><div class="dialog"><h3 id="editTitle">Edit workflow step</h3><div class="field"><label>Step name</label><input id="editLabel" maxlength="90"></div><div class="field" style="margin-top:10px"><label>Step details</label><textarea id="editDetail" maxlength="260"></textarea></div><div id="branchFields" style="display:none;margin-top:10px"><div class="field"><label>YES branch destination</label><select id="editYes"></select></div><div class="field" style="margin-top:9px"><label>NO branch destination</label><select id="editNo"></select></div></div><div class="dialog-actions"><button class="btn" id="cancelEdit">Cancel</button><button class="btn primary" id="saveEdit">Save step</button></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
 (function(){
@@ -89,9 +89,19 @@ function renderFlow(){
  $("validationList").innerHTML=(v.errors.length?v.errors.map(x=>'<div class="check warn"><i>!</i><span>'+escapeHtml(x)+'</span></div>'):[]).concat(v.warnings.map(x=>'<div class="check '+(x.startsWith("No structural")?"":"warn")+'"><i>'+(x.startsWith("No structural")?"✓":"!")+'</i><span>'+escapeHtml(x)+'</span></div>')).join("");
  $("inspectorState").textContent=v.errors.length?"NEEDS FIX":v.warnings.some(x=>!x.startsWith("No structural"))?"REVIEW":"VALID";
 }
-function editNode(id){const n=flow.nodes.find(x=>x.id===id);if(!n)return;editingId=id;$("editLabel").value=n.label;$("editDetail").value=n.detail;$("editModal").classList.add("show");$("editLabel").focus()}
+function editNode(id){
+ const n=flow.nodes.find(x=>x.id===id);if(!n)return;
+ editingId=id;$("editLabel").value=n.label;$("editDetail").value=n.detail;
+ const branchFields=$("branchFields");branchFields.style.display=n.type==="condition"?"block":"none";
+ if(n.type==="condition"){
+  const options=flow.nodes.filter(x=>x.id!==id).map(x=>'<option value="'+escapeHtml(x.id)+'">'+escapeHtml(x.label)+'</option>').join("");
+  $("editYes").innerHTML=options;$("editNo").innerHTML=options;
+  $("editYes").value=n.yes||"";$("editNo").value=n.no||"";
+ }
+ $("editModal").classList.add("show");$("editLabel").focus();
+}
 function closeEdit(){$("editModal").classList.remove("show");editingId=null}
-$("cancelEdit").onclick=closeEdit;$("saveEdit").onclick=()=>{const n=flow.nodes.find(x=>x.id===editingId);if(!n)return;const label=$("editLabel").value.trim();if(!label){toast("A step needs a name");return}n.label=label;n.detail=$("editDetail").value.trim();closeEdit();persist();renderFlow();toast("Step updated")};
+$("cancelEdit").onclick=closeEdit;$("saveEdit").onclick=()=>{const n=flow.nodes.find(x=>x.id===editingId);if(!n)return;const label=$("editLabel").value.trim();if(!label){toast("A step needs a name");return}n.label=label;n.detail=$("editDetail").value.trim();if(n.type==="condition"){const yes=$("editYes").value,no=$("editNo").value;if(!yes||!no){toast("Choose both branch destinations");return}n.yes=yes;n.no=no;}closeEdit();persist();renderFlow();toast("Step updated")};
 function deleteNode(id){const n=flow.nodes.find(x=>x.id===id);if(!n)return;const fallback=n.type==="condition"?(n.no||n.yes):n.next;flow.nodes.forEach(x=>{if(x.next===id)x.next=fallback;if(x.yes===id)x.yes=fallback;if(x.no===id)x.no=fallback});flow.nodes=flow.nodes.filter(x=>x.id!==id);persist();renderFlow();toast("Step removed — check affected branches")}
 function addNode(){
  const type=$("newNodeType").value,branch=$("insertBranch").value;
@@ -117,6 +127,7 @@ $("addNodeBtn").onclick=$("addNodeSide").onclick=addNode;
 $("workflowName").addEventListener("input",e=>{flow.name=e.target.value;$("flowName").textContent=flow.name;persist()});
 function simulate(scenario){
  const v=validate();if(v.errors.length)return {ok:false,errors:v.errors,steps:[],outcome:"Fix structural errors before simulation."};
+ if(scenario==="booked"&&!flow.nodes.some(n=>n.type==="condition"&&/book|appointment|confirm/i.test(n.label)))return {ok:false,errors:["This scenario needs an appointment/confirmation condition. Load the Appointment reminder template first."],steps:[],outcome:"Scenario not applicable to this workflow."};
  const values={replied:scenario==="replied",booked:scenario==="booked"};
  let id=flow.nodes.find(n=>n.type==="trigger")?.id,steps=[],seen=new Set(),outcome="No outcome reached";
  while(id&&steps.length<40){
@@ -152,7 +163,7 @@ function runTests(){
  $("testSummary").className=passed===checks.length?"good":"warning";
  $("testSummary").textContent=passed+" of "+checks.length+" checks passed. "+(passed===checks.length?"The tested paths behave as expected.":"Review the failed checks before publishing this workflow.");
  $("testResults").innerHTML=checks.map(x=>'<article class="test-card"><h3>'+(x.pass?"✓ ":"! ")+escapeHtml(x.name)+'</h3><p>'+escapeHtml(x.detail)+'</p><span class="test-status" style="color:'+(x.pass?"#9ed9b0":"#f0c37d")+'">'+(x.pass?"PASS":"NEEDS REVIEW")+'</span></article>').join("");
- $("statScenarios").textContent=String(checks.length).padStart(2,"0");persist();setPane("tests");toast(passed+"/"+checks.length+" checks passed");
+ $("statScenarios").textContent="03";persist();setPane("tests");toast(passed+"/"+checks.length+" checks passed");
 }
 $("runTestsTop").onclick=runTests;
 function loadTemplate(name){
@@ -165,6 +176,6 @@ function exportReport(){const payload={tool:"FlowProof",version:"0.1.0",exported
 $("exportBtn").onclick=exportReport;
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 try{const saved=JSON.parse(localStorage.getItem(STORE)||"null");if(saved?.flow?.nodes?.length)flow=saved.flow;lastTests=saved?.lastTests||null;lastSimulation=saved?.lastSimulation||null}catch(e){}
-renderFlow();runTests();
+renderFlow();runTests();setPane("builder");
 })();
 </script></body></html>
