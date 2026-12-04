@@ -42,7 +42,7 @@ function analyze(){
    const n=i+1,t=raw.trim();if(!t)return;let m;
    const ir=/\bimport\s+(?:[^'"]*?\s+from\s+)?['"]([^'"]+)['"]|\b(?:require|import)\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
    while((m=ir.exec(raw))!==null){const spec=m[1]||m[2],to=resolve(path,spec);add(to?"observed":"inferred","Module import",to?"Relative module reference resolved to a loaded file.":"Import found; package or target file is not loaded.",path,n,t);imports.push({from:path,to,spec})}
-   [/function\s+([A-Za-z_$][\w$]*)\s*\(/g,/(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>/g,/class\s+([A-Za-z_$][\w$]*)\b/g].forEach((re,k)=>{while((m=re.exec(raw))!==null)functions.push({name:m[1],path,line:n,kind:k===2?"class":"function"})});
+   [/\bfunction\s+([A-Za-z_$][\w$]*)\s*\(/g,/\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>/g,/\bclass\s+([A-Za-z_$][\w$]*)\b/g].forEach((re,k)=>{while((m=re.exec(raw))!==null)functions.push({name:m[1],path,line:n,kind:k===2?"class":"function"})});
    const rules=[
     [/\baddEventListener\s*\(\s*['"]([^'"]+)['"]/g,"event","Event listener","Registers a DOM or browser event handler."],
     [/\b(fetch|axios\.(?:get|post|put|patch|delete)|XMLHttpRequest|WebSocket)\b/g,"network","Network interface","Source references a network API; destinations/runtime behaviour need context."],
