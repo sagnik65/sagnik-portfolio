@@ -24,7 +24,7 @@ const sample={
 "src/services/http.js":"export async function request(path) {\n  const response = await fetch(path, { headers: { Accept: 'application/json' } });\n  if (!response.ok) throw new Error('Request failed');\n  return response.json();\n}\n",
 "src/ui/user-card.js":"export function createUserCard(user) {\n const card = document.createElement('button');\n card.className = 'user-card';\n card.textContent = user.name;\n card.addEventListener('click', () => window.dispatchEvent(new CustomEvent('user:selected', { detail: user.id })));\n return card;\n}\n",
 "src/ui/search.js":"export function bindSearch(input, onSearch) {\n input.addEventListener('input', event => onSearch(event.target.value));\n}\n",
-"index.html":"<!doctype html>\n<html lang=\"en\"><head><title>Sample Workspace</title></head><body>\n<main id=\"app\"><h1>Users</h1><div id=\"user-list\"></div></main>\n<script type=\"module\" src=\"./src/main.js\"></script></body></html>",
+"index.html":"<!doctype html>\n<html lang=\"en\"><head><title>Sample Workspace</title></head><body>\n<main id=\"app\"><h1>Users</h1><div id=\"user-list\"></div></main>\n<script type=\"module\" src=\"./src/main.js\"><\/script></body></html>",
 "styles.css":"body { background: #101116; color: #f4f1f2; font-family: system-ui; }\n.user-card { border: 1px solid #444; padding: 1rem; }\n.user-card:hover { border-color: #e04465; }\n"};
 let files={...sample},analysis=null,currentFile="",currentLine=1;
 const toast=msg=>{const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)};
