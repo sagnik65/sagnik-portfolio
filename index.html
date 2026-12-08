@@ -612,7 +612,7 @@
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<header class="site-header"><div class="wrap header-inner"><a class="brand" href="#top">SB<span>.</span></a><nav class="nav-links" id="navLinks"><a href="#about">About</a><a href="#work">Selected work</a><a href="#capabilities">Capabilities</a><a href="#journey">Journey</a><a href="#skills">Toolkit</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="mailto:sagnik.basu65@gmail.com">Start a conversation ↗</a><button class="menu-btn" id="menuBtn" aria-label="Open navigation">Menu +</button></div></header>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html">SB<span>.</span></a><nav class="nav-links" id="navLinks"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="contact.html">Contact</a></nav><a class="nav-cta" href="contact.html">Start a conversation ↗</a><button class="menu-btn" id="menuBtn" aria-label="Open navigation">Menu +</button></div></header>
 <main id="top">
 <section class="hero hero-poster" id="hero" aria-labelledby="heroPosterTitle">
   <div class="hero-poster-bg" aria-hidden="true">
@@ -794,6 +794,7 @@ scopedesk:{title:'ScopeDesk',description:'A client requirements and project memo
 };
 const modal=document.getElementById('projectModal');
 function openProject(key){
+  if(key==='robotic'){window.location.href='robotic-arm.html';return;}
   const p=projects[key];if(!p)return;
   document.getElementById('modalCoverTitle').textContent=p.title;
   document.getElementById('modalTitle').textContent=p.title;
